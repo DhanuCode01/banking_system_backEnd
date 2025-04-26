@@ -130,7 +130,7 @@ export async function LoginUser(req, res) {
                     UserType:user.UserType
                 },
                 process.env.JWT_SECRET, // Make sure this is set in your .env file
-                { expiresIn: "2h" } // Token expires in 2 hours
+                /* { expiresIn: "2h" }  */// Token expires in 2 hours
             );
 
             res.json({ success: "Login Successfully", token: token,user:user });

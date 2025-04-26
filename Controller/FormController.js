@@ -19,6 +19,7 @@ export async function getForm(req, res) {
         }
 
         res.status(400).json({ error: "Customergroup Not Found‼️" });
+        return;
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Database connection unsuccessful ❓" });
