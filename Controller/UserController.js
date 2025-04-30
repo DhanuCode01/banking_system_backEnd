@@ -122,7 +122,7 @@ export async function LoginUser(req, res) {
                 {
                     UserFullName: user.UserFullName,
                     device_status: user.device_status,
-                    UserRole: user.Clerk,
+                    UserRole: user.UserRole,
                     type: user.type,
                     PermissionLevel: user.PermissionLevel,
                     UserStatus: user.UserStatus,
