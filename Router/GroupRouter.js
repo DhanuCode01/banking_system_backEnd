@@ -3,9 +3,9 @@ import { getMainForm, getOnlyM, getSubGroup } from "../Controller/GroupControlle
 
 const GroupRouter=express.Router();
 
-GroupRouter.get("/:key",getSubGroup);
-GroupRouter.get("/main",getOnlyM);
 GroupRouter.get("/",getMainForm);
+GroupRouter.get("/main",getOnlyM);
+GroupRouter.get("/:key",getSubGroup);
 
 
 export default GroupRouter;
