@@ -99,4 +99,49 @@ export async function getSubGroup(req, res) { //show Sub groups of a selected ma
 
 
 
+function createNode(group, isFolder, children = []) {
+    return {
+        id: group.GroupCode,
+        name: group.GroupName,
+        isFolder: isFolder,
+        children: children.length > 0 ? children : undefined
+    };
+}
+
+export async function SideBar(req, res) {
+    try {
+        isToken(req, res); // Token check
+        const role = req.user.UserRole;
+
+        if (role !== "1-Bank Officer") {
+            return res.status(401).json({ message: "Permission Error❗" });
+        }
+
+        const groupQuery = `SELECT * FROM holcemlk_nanosoft_banker_mobile.customergroup;`;
+        const [groupRows] = await pool.execute(groupQuery);
+
+        // Separate main groups
+        const mainGroups = groupRows.filter(group => group.GroupType === "M");
+
+        // Build tree structure
+        const treeData = mainGroups.map(mainGroup => {
+            const subGroups = groupRows.filter(
+                group => group.GroupType === "S" && group.RelatedGroupCode === mainGroup.GroupCode
+            );
+
+            const subGroupNodes = subGroups.map(sub => createNode(sub, false));
+
+            return createNode(mainGroup, true, subGroupNodes);
+        });
+
+        res.status(200).json(treeData);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Database connection unsuccessful ❓" });
+    }
+}
+
+
+
+
 

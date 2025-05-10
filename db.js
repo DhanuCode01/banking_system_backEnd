@@ -10,6 +10,10 @@ const pool = mysql.createPool({
   database: 'holcemlk_nanosoft_banker_mobile',
   port:3306,
   charset: 'utf8mb4_unicode_ci',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  connectTimeout: 10000, 
 });
 
 export default pool;

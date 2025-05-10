@@ -20,7 +20,7 @@ export async function getForm(req, res) {
 
         res.status(400).json({ error: "Customergroup Not Found‼️" });
         return; */
-                            const loadQuery = "CALL SYS_INS_SOC_DEDUCTION_LOAD(?)";
+                            const loadQuery = "CALL SYS_INS_SOC_DEDUCTION_LOAD_P2(?,'S')";
                             const [loadRows] = await pool.execute(loadQuery, [key]);
                             const rows = loadRows[0];
                             res.status(200).json({ rows })
