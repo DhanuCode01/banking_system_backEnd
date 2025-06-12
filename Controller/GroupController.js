@@ -111,11 +111,11 @@ function createNode(group, isFolder, children = []) {
 export async function SideBar(req, res) {
     try {
         isToken(req, res); // Token check
-        const role = req.user.UserRole;
+      /*   const role = req.user.UserRole;
 
         if (role !== "1-Bank Officer") {
             return res.status(401).json({ message: "Permission Error❗" });
-        }
+        } */
 
         const groupQuery = `SELECT * FROM holcemlk_nanosoft_banker_mobile.customergroup;`;
         const [groupRows] = await pool.execute(groupQuery);
@@ -140,8 +140,4 @@ export async function SideBar(req, res) {
         res.status(500).json({ error: "Database connection unsuccessful ❓" });
     }
 }
-
-
-
-
 
