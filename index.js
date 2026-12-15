@@ -4,6 +4,9 @@ import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import cors from "cors"
 import jwt from "jsonwebtoken"; 
+import FormRouter from "./Router/FormRouter.js";
+import InstituteRouter from "./Router/InstituteRouter.js";
+import GroupRouter from "./Router/GroupRouter.js";
 
 
 dotenv.config();
@@ -35,6 +38,9 @@ app.use((req,res,next)=>{
 
 
 app.use("/api/user",userRouter);
+app.use("/api/form",FormRouter);
+app.use("/api/institute",InstituteRouter);
+app.use("/api/group",GroupRouter);
 
 
     app.listen(3002,()=>{
